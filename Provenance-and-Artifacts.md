@@ -4,7 +4,7 @@ Each workspace is a local content-addressed store. Bytes and canonical JSON docu
 
 ## Generation records
 
-Each generation records its creator and authorization IDs, domain, backend and model identity, request/specification/output hashes, policy result and reasons, seed, and parent artifact hashes. Request, specification, authorization, evaluation, approval, and revocation records are all stored as immutable JSON artifacts.
+Each generation records its creator and authorization IDs plus the immutable authorization digest, domain, backend and registry-resolved model identity, request/specification/output hashes, policy result and reasons, seed, and parent artifact hashes. Request, specification, authorization, evaluation, approval, and revocation records are all stored as immutable JSON artifacts.
 
 ## Certified export
 

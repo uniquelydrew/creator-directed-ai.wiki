@@ -12,6 +12,6 @@ An `AuthorizationRecord` binds a creator ID to allowed domains, operations, opti
 
 ## Approval and revocation
 
-An approval is signed by the creator key and must match the generation record before certified export. Revocation creates a signed record and updates the local revocation index. Subsequent generation and export using that authorization are denied.
+An approval is signed by the creator key and binds the immutable generation-record digest and output hash before certified export. Workflow operations load those artifacts by digest rather than trusting caller-supplied record objects. Revocation creates a signed, hash-linked state record. Subsequent generation and export using that authorization are denied, and malformed or missing referenced revocation state fails closed.
 
-The framework does not communicate with external identity providers, upload creative material, or attempt to recall already distributed files.
+The framework does not communicate with external identity providers, upload creative material, or attempt to recall already distributed files. A local-only workspace cannot detect an attacker restoring an older, internally valid filesystem snapshot; deployments that need rollback detection require an external timestamp or witness.

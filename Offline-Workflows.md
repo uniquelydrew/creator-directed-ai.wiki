@@ -4,11 +4,11 @@ The `--workflow` mode executes an offline lifecycle: creator registration, autho
 
 ```bash
 creator-ai "A forest at dawn" --workflow --domain visual --workspace .creator-ai \
-  --key creator-key.pem --passphrase change-me --title "Dawn study" \
+  --key creator-key.pem --title "Dawn study" \
   --output dawn.svg --seed 42
 ```
 
-The key is created once as an encrypted Ed25519 private-key file. In production, invoke the CLI from a wrapper that supplies the passphrase securely rather than placing it in shell history.
+The key is created once as an encrypted Ed25519 private-key file. The CLI requests its passphrase interactively and never accepts it as a command-line argument.
 
 ## Domain outputs
 
